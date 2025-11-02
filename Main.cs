@@ -1,8 +1,5 @@
-﻿//using
-using System;
-using AERengine.render;
-using AERengine.render.window;
-//namespaces
+﻿using System;
+using AERengine.Core;
 
 namespace AERengine;
 
@@ -10,8 +7,25 @@ public static class Program
 {
     public static void Main(string[] args)
     {
-        Window window = new Window("из очка Сани", 1280, 720, 60);
-        window._window.Run();
+        Console.WriteLine("===========================================");
+        Console.WriteLine("  AERengine - Minecraft Voxel Game Clone  ");
+        Console.WriteLine("===========================================");
+        Console.WriteLine();
+
+        try
+        {
+            Engine engine = new Engine();
+            engine.Initialize(1280, 720, "AERengine - Voxel Game");
+            engine.Run();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Fatal error: {ex.Message}");
+            Console.WriteLine(ex.StackTrace);
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Thanks for playing!");
     }
 }
     
